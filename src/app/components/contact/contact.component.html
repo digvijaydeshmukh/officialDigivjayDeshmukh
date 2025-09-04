@@ -1,0 +1,140 @@
+<section id="contact" class="section-padding contact-section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-4 fw-bold mb-3 text-white">Get In Touch</h2>
+        <div class="section-divider mx-auto mb-4"></div>
+        <p class="lead text-white-50">
+          I'm always open to discussing new opportunities and interesting projects
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <!-- Contact Information -->
+      <div class="col-lg-6">
+        <div class="contact-info">
+          <h3 class="h4 fw-bold text-white mb-4">Let's Connect</h3>
+          <p class="text-white-50 mb-5 lead">
+            Whether you have a project in mind, want to collaborate, or just want to say hello, 
+            I'd love to hear from you. Let's create something amazing together!
+          </p>
+
+          <!-- Contact Details -->
+          <div class="contact-details mb-5">
+            <div class="contact-item d-flex align-items-center mb-4" *ngFor="let info of contactInfo">
+              <div class="contact-icon me-4">
+                <i [class]="info.icon + ' fa-lg'"></i>
+              </div>
+              <div>
+                <h6 class="text-white-50 mb-1 small text-uppercase">{{ info.title }}</h6>
+                <a *ngIf="info.link; else noLink" 
+                   [href]="info.link" 
+                   class="text-white text-decoration-none fw-medium">
+                  {{ info.value }}
+                </a>
+                <ng-template #noLink>
+                  <span class="text-white fw-medium">{{ info.value }}</span>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="social-links">
+            <h5 class="text-white fw-semibold mb-3">Follow Me</h5>
+            <div class="d-flex gap-3">
+              <a *ngFor="let social of socialLinks"
+                 [href]="social.url"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="social-link"
+                 [title]="social.name">
+                <i [class]="social.icon"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-6">
+        <div class="contact-form-container">
+          <h3 class="h4 fw-bold text-white mb-4">Send Message</h3>
+          
+          <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="contact-form">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="name" class="form-label text-white-50">Name</label>
+                  <input type="text" 
+                         id="name" 
+                         name="name"
+                         [(ngModel)]="formData.name"
+                         class="form-control form-control-custom" 
+                         placeholder="Your Name"
+                         required>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="email" class="form-label text-white-50">Email</label>
+                  <input type="email" 
+                         id="email" 
+                         name="email"
+                         [(ngModel)]="formData.email"
+                         class="form-control form-control-custom" 
+                         placeholder="your.email@example.com"
+                         required>
+                </div>
+              </div>
+              
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="subject" class="form-label text-white-50">Subject</label>
+                  <input type="text" 
+                         id="subject" 
+                         name="subject"
+                         [(ngModel)]="formData.subject"
+                         class="form-control form-control-custom" 
+                         placeholder="What's this about?"
+                         required>
+                </div>
+              </div>
+              
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="message" class="form-label text-white-50">Message</label>
+                  <textarea id="message" 
+                            name="message"
+                            [(ngModel)]="formData.message"
+                            class="form-control form-control-custom" 
+                            rows="5" 
+                            placeholder="Tell me about your project or just say hello!"
+                            required></textarea>
+                </div>
+              </div>
+              
+              <div class="col-12">
+                <button type="submit" 
+                        class="btn btn-primary-custom w-100 fw-semibold"
+                        [disabled]="isSubmitting || !contactForm.valid">
+                  <span *ngIf="!isSubmitting">
+                    <i class="fas fa-paper-plane me-2"></i>
+                    Send Message
+                  </span>
+                  <span *ngIf="isSubmitting">
+                    <i class="fas fa-spinner fa-spin me-2"></i>
+                    Sending...
+                  </span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

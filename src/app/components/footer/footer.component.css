@@ -1,0 +1,35 @@
+.footer {
+  background: linear-gradient(135deg, #1f2937, #374151) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-link {
+  border: none !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease;
+}
+
+.btn-link:hover {
+  color: var(--primary-color) !important;
+  transform: translateY(-1px);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .footer-links {
+    justify-content: flex-end;
+  }
+}
+
+.border-secondary {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.text-muted {
+  color: #9ca3af !important;
+}

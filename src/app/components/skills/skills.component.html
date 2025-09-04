@@ -1,0 +1,88 @@
+<section id="skills" class="section-padding bg-light" #skillsSection>
+  <div class="container">
+    <!-- Section Header -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-4 fw-bold mb-3 gradient-text">Skills & Expertise</h2>
+        <div class="section-divider mx-auto mb-4"></div>
+        <p class="lead text-muted">
+          Here are the technologies and tools I work with to bring ideas to life
+        </p>
+      </div>
+    </div>
+
+    <!-- Skills Categories -->
+    <div class="row g-4 mb-5">
+      <div class="col-lg-4" *ngFor="let category of skillCategories; let categoryIndex = index">
+        <div class="skill-category card-custom h-100 p-4">
+          <h4 class="fw-bold text-center mb-4 text-dark">
+            <i class="fas fa-code me-2 text-primary"></i>
+            {{ category.title }}
+          </h4>
+          
+          <div class="skills-list">
+            <div class="skill-item mb-4" *ngFor="let skill of category.skills; let skillIndex = index">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-medium text-dark">{{ skill.name }}</span>
+                <span class="text-muted small">{{ skill.level }}%</span>
+              </div>
+              
+              <div class="progress skill-progress">
+                <div class="progress-bar progress-bar-striped progress-bar-animated"
+                     [class]="'bg-' + skill.color"
+                     role="progressbar"
+                     [attr.data-width]="skill.level"
+                     [style.animation-delay]="(categoryIndex * 5 + skillIndex) * 100 + 'ms'"
+                     style="width: 0%">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other Technologies -->
+    <div class="row justify-content-center">
+      <div class="col-lg-10 text-center">
+        <h4 class="fw-semibold text-dark mb-4">Other Technologies</h4>
+        <div class="other-skills">
+          <span class="badge tech-badge me-2 mb-2 hover-scale" *ngFor="let skill of otherSkills">
+            <i class="fas fa-code me-1"></i>
+            {{ skill }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="row justify-content-center mt-5">
+      <div class="col-lg-8 text-center">
+        <h4 class="fw-semibold text-dark mb-4">Certifications</h4>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="certification-item p-3 rounded">
+              <i class="fab fa-aws fa-2x text-warning mb-2"></i>
+              <h6 class="fw-semibold">AWS Certified</h6>
+              <small class="text-muted">Solutions Architect</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="certification-item p-3 rounded">
+              <i class="fab fa-google fa-2x text-primary mb-2"></i>
+              <h6 class="fw-semibold">Google Cloud</h6>
+              <small class="text-muted">Professional Developer</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="certification-item p-3 rounded">
+              <i class="fab fa-angular fa-2x text-danger mb-2"></i>
+              <h6 class="fw-semibold">Angular Certified</h6>
+              <small class="text-muted">Advanced Developer</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

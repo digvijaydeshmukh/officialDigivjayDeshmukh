@@ -1,0 +1,27 @@
+<header class="fixed-top navbar navbar-expand-lg transition-all" 
+        [class.navbar-scrolled]="isScrolled" 
+        [class.navbar-transparent]="!isScrolled">
+  <div class="container">
+    <a class="navbar-brand gradient-text fw-bold fs-3" href="#home">
+      Portfolio
+    </a>
+    
+    <button class="navbar-toggler border-0" type="button" 
+            data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item" *ngFor="let item of navItems">
+          <a class="nav-link fw-medium transition-all" 
+             [class.active]="activeSection === item.id"
+             (click)="scrollToSection(item.id)"
+             style="cursor: pointer;">
+            {{ item.label }}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
